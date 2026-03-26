@@ -1,0 +1,26 @@
+{
+  "timestamp_utc": "2026-03-26T11:20:00+00:00",
+  "targets": ["127.0.0.1"],
+  "ports": [2222, 8088, 8089],
+  "hosts_discovered": 1,
+  "findings": [
+    {
+      "id": "INF-001",
+      "title": "HTTP Security Configuration Weakness",
+      "risk": "Medium",
+      "score": 5,
+      "endpoint": "http://127.0.0.1:8088",
+      "evidence": "Missing security header: x-frame-options",
+      "remediation": "Apply secure headers and minimize exposed server metadata."
+    },
+    {
+      "id": "INF-002",
+      "title": "SSH Exposure / Configuration Concern",
+      "risk": "High",
+      "score": 8,
+      "endpoint": "127.0.0.1:2222",
+      "evidence": "Potentially outdated SSH version disclosed in banner",
+      "remediation": "Upgrade SSH, restrict exposure, and enforce secure configuration baseline."
+    }
+  ]
+}
