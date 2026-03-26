@@ -1,0 +1,20 @@
+services:
+  weak-http:
+    image: python:3.12-slim
+    working_dir: /srv
+    command: sh -c "python -m http.server 8080"
+    ports:
+      - "8088:8080"
+
+  weak-http-alt:
+    image: python:3.12-slim
+    working_dir: /srv
+    command: sh -c "python -m http.server 8081"
+    ports:
+      - "8089:8081"
+
+  ssh-banner-sim:
+    image: alpine:3.20
+    command: sh -c "while true; do echo 'SSH-2.0-OpenSSH_6.6.1p1 Debian-2' | nc -l -p 2222; done"
+    ports:
+      - "2222:2222"
