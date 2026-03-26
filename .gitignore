@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+evidence/latest_scan.json
+reports/latest_technical_report.md
+reports/latest_executive_summary.md
